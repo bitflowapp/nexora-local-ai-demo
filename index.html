@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NEXORA — IA local y automatización empresarial | Demostración ficticia</title>
+<meta name="description" content="NEXORA es una marca ficticia de demostración: agentes locales, automatización de procesos y analítica en tiempo real para equipos que no quieren depender de servidores remotos.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06090F">
+<!-- NEXORA es una marca ficticia. Todo el sitio funciona en tu navegador: no envía datos a ningún servidor. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070A13'/%3E%3Cg stroke='%234DE2FF' stroke-width='2.5' fill='none'%3E%3Cpath d='M32 8 L52 20 V44 L32 56 L12 44 V20 Z'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Ccircle cx='32' cy='8' r='2.6'/%3E%3Ccircle cx='52' cy='20' r='2.6'/%3E%3C/svg%3E">
+
+<style>
+/* ============================================================
+   NEXORA — hoja única integrada
+   Fondo casi negro · cian #4DE2FF · violeta #8D7CFF
+   Sin dependencias externas: tipografías del sistema.
+   ============================================================ */
+
+/* ---------- Tokens ---------- */
+:root{
+  --bg:#06090F;
+  --bg-soft:#0A101B;
+  --panel:#0B1220;
+  --panel-2:#0E1728;
+  --ink:#EAEEF8;
+  --muted:rgba(234,238,250,.62);
+  --faint:rgba(234,238,250,.40);
+  --line:rgba(140,175,255,.14);
+  --line-strong:rgba(140,175,255,.28);
+  --cyan:#4DE2FF;
+  --violet:#8D7CFF;
+  --ok:#3DF0A4;
+  --warn:#FF6B8A;
+
+  --maxw:1240px;
+  --pad:clamp(20px,5vw,64px);
+  --radius:14px;
+  --ease:cubic-bezier(.22,.68,.36,1);
+
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:"Cascadia Code","Cascadia Mono",Consolas,ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+/* ---------- Reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100svh;overflow-x:hidden;
+  font-family:var(--font);font-size:16px;line-height:1.65;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 680px at 82% -8%,rgba(77,226,255,.10),transparent 62%),
+    radial-gradient(900px 620px at 4% 6%,rgba(141,124,255,.11),transparent 58%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{margin:0;padding:0;list-style:none}
+input,textarea,select{font:inherit;color:inherit}
+::selection{background:rgba(77,226,255,.30);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:-100px;left:16px;z-index:200;padding:10px 18px;border-radius:8px;background:var(--cyan);color:#04121A;font-weight:600;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* ---------- Utilities ---------- */
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.section{position:relative;padding-block:clamp(68px,9vw,120px);scroll-margin-top:84px}
+.section--solutions{background:linear-gradient(180deg,transparent,rgba(141,124,255,.035) 18%,transparent 85%)}
+.section--simulator{background:linear-gradient(180deg,transparent,rgba(77,226,255,.03) 35%,transparent)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-family:var(--font-mono);font-size:.7rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.eyebrow .dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.section-title{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(1.85rem,3.7vw,3.05rem);line-height:1.08;letter-spacing:-.025em;max-width:22ch}
+.section-title em{font-style:normal;background:linear-gradient(100deg,var(--cyan) 10%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head{max-width:900px;margin-bottom:clamp(32px,4.6vw,54px)}
+.notice{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);font-size:.82rem;line-height:1.6;color:var(--faint)}
+.notice strong{color:var(--ink)}
+.notice--small{font-size:.78rem}
+
+/* ---------- Buttons & chips ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font-size:.94rem;font-weight:600;letter-spacing:.01em;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s,border-color .35s,color .35s;will-change:transform}
+.btn--primary{color:#04121A;background:linear-gradient(100deg,var(--cyan),#9DF3FF 45%,var(--violet));box-shadow:0 12px 40px -14px rgba(77,226,255,.65)}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 18px 52px -12px rgba(124,200,255,.7)}
+.btn--ghost{border:1px solid var(--line-strong);background:rgba(255,255,255,.02);color:var(--ink)}
+.btn--ghost:hover{transform:translateY(-2px);border-color:rgba(77,226,255,.55);background:rgba(77,226,255,.07)}
+.btn--block{width:100%}
+.chip{display:inline-flex;align-items:center;justify-content:center;padding:8px 15px;border:1px solid var(--line);border-radius:999px;font-size:.79rem;color:var(--muted);transition:color .25s,border-color .25s,background .25s,transform .25s}
+.chip:hover{color:var(--ink);border-color:var(--line-strong);transform:translateY(-1px)}
+.chip.is-active{color:#04121A;border-color:transparent;font-weight:600;background:linear-gradient(100deg,var(--cyan),#A8F1FF)}
+
+/* ---------- Header ---------- */
+.site-header{position:fixed;inset:0 0 auto;z-index:80;background:rgba(6,9,15,.55);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+.site-header.is-scrolled{background:rgba(6,9,15,.86);border-bottom-color:var(--line)}
+.header-inner{display:flex;align-items:center;gap:20px;height:74px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--font-display);font-size:.98rem;font-weight:700;letter-spacing:.16em}
+.brand .mark{width:30px;height:30px;color:var(--cyan);filter:drop-shadow(0 0 10px rgba(77,226,255,.45))}
+.brand-word{background:linear-gradient(100deg,#fff,rgba(255,255,255,.72));-webkit-background-clip:text;background-clip:text;color:transparent}
+.site-nav{margin-left:auto}
+.nav-list{display:flex;align-items:center;gap:4px}
+.nav-list a{display:inline-flex;align-items:baseline;gap:7px;padding:9px 12px;border-radius:9px;font-size:.85rem;color:var(--muted);transition:color .25s,background .25s}
+.nav-list a:hover,.nav-list a.is-active{color:var(--ink);background:rgba(255,255,255,.045)}
+.nav-index{font-family:var(--font-mono);font-size:.6rem;color:var(--faint);letter-spacing:.05em}
+.nav-cta{padding:10px 20px!important;color:var(--ink)!important;background:rgba(255,255,255,.03)!important}
+.nav-cta:hover{border-color:rgba(77,226,255,.55)!important;background:rgba(77,226,255,.08)!important}
+.menu-toggle{display:none;margin-left:auto;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:center}
+.menu-bars{display:grid;gap:4px;width:18px}
+.menu-bars i{display:block;height:1.6px;border-radius:2px;background:var(--ink);transition:transform .3s var(--ease),opacity .3s}
+.menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+.mobile-nav{display:none;padding:8px var(--pad) 22px;border-top:1px solid var(--line);background:rgba(6,9,15,.97)}
+.mnav-list{display:grid;gap:2px}
+.mnav-list a{display:flex;align-items:baseline;gap:12px;padding:13px 6px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.98rem}
+.mnav-note{margin:14px 0 0;font-size:.74rem;line-height:1.5;color:var(--faint)}
+.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:1.5px;overflow:hidden;pointer-events:none}
+.scroll-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 10px rgba(77,226,255,.8)}
+/* ---------- Hero ---------- */
+.hero{position:relative;display:flex;align-items:center;min-height:min(100svh,980px);padding-block:clamp(110px,15vh,170px) clamp(76px,11vh,128px);overflow:hidden;isolation:isolate}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:74px 74px;opacity:.55;mask-image:radial-gradient(ellipse 88% 72% at 50% 42%,#000 20%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse 88% 72% at 50% 42%,#000 20%,transparent 76%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:26%;z-index:-1;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero-inner{position:relative}
+.hero-title{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(2.75rem,7.6vw,6rem);line-height:.96;letter-spacing:-.04em}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero-title .line>span{display:block;transform:translateY(105%);animation:heroLine 1.05s var(--ease) forwards}
+.hero-title .line:nth-child(2)>span{animation-delay:.12s}
+.hero-title em{font-style:normal;background:linear-gradient(100deg,var(--cyan),#B3F4FF 38%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(77,226,255,.22))}
+@keyframes heroLine{to{transform:translateY(0)}}
+.hero-sub{max-width:60ch;margin:28px 0 0;font-size:clamp(.98rem,1.35vw,1.12rem);line-height:1.7;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin:clamp(42px,7vh,68px) 0 0;padding-top:24px;border-top:1px solid var(--line);max-width:760px}
+.hero-facts div{min-width:0}
+.hero-facts dt{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.hero-facts dd{margin:8px 0 0;font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.hero-facts dd span{color:var(--cyan)}
+.hero-scroll{position:absolute;left:50%;bottom:22px;translate:-50% 0;margin:0;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.hero-scroll span{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
+.hero-scroll span::after{content:"";width:1px;height:34px;background:linear-gradient(var(--cyan),transparent);animation:scrollPulse 2.4s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.25;transform:scaleY(.6);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
+
+/* ---------- Servicios ---------- */
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.service-card{position:relative;display:flex;flex-direction:column;padding:28px 26px 24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,rgba(255,255,255,.04),rgba(255,255,255,.012) 48%,transparent);overflow:hidden;transition:transform .45s var(--ease),border-color .45s,background .45s,box-shadow .45s}
+.service-card::before{content:"";position:absolute;top:0;left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,rgba(77,226,255,.6),transparent);opacity:0;transition:opacity .45s}
+.service-card:hover{transform:translateY(-5px);border-color:rgba(77,226,255,.34);background:linear-gradient(165deg,rgba(77,226,255,.055),rgba(141,124,255,.02) 55%,transparent);box-shadow:0 24px 60px -34px rgba(77,226,255,.5)}
+.service-card:hover::before{opacity:1}
+.service-num{position:absolute;top:22px;right:24px;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;color:var(--faint)}
+.ico{width:34px;height:34px;margin-bottom:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--cyan);filter:drop-shadow(0 0 12px rgba(77,226,255,.35))}
+.service-card h3{margin:0 0 10px;font-size:1.06rem;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.service-card p{margin:0;font-size:.9rem;line-height:1.62;color:var(--muted)}
+.service-link{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:20px;font-size:.79rem;font-weight:500;color:var(--cyan);opacity:.8;transition:gap .3s,opacity .3s}
+.service-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.service-card:hover .service-link{gap:11px;opacity:1}
+.service-note{display:flex;gap:14px;margin-top:18px;padding:20px 24px;border-left:2px solid var(--cyan);border-radius:0 12px 12px 0;background:rgba(77,226,255,.05);font-size:.88rem;line-height:1.65;color:var(--muted)}
+.service-note p{margin:0}
+.service-note strong{color:var(--ink);font-weight:600}
+/* ---------- Catálogo ---------- */
+.catalog-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:26px}
+.search-field{position:relative;flex:1 1 280px;max-width:400px}
+.search-field svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:17px;height:17px;fill:none;stroke:var(--faint);stroke-width:1.8;stroke-linecap:round}
+.search-field input{width:100%;padding:13px 16px 13px 42px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.03);font-size:.89rem;transition:border-color .25s,box-shadow .25s,background .25s}
+.search-field input::placeholder{color:var(--faint)}
+.search-field input:focus{outline:none;border-color:rgba(77,226,255,.55);background:rgba(77,226,255,.04);box-shadow:0 0 0 3px rgba(77,226,255,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.catalog-count{margin:0 0 0 auto;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.solution-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.solution-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(168deg,rgba(255,255,255,.035),transparent 58%);transition:transform .4s var(--ease),border-color .4s,background .4s}
+.solution-card[hidden]{display:none}
+.solution-card:hover{transform:translateY(-3px);border-color:rgba(141,124,255,.4);background:linear-gradient(168deg,rgba(141,124,255,.07),transparent 62%)}
+.solution-card.is-open{border-color:rgba(77,226,255,.4)}
+.sol-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sol-cat{padding:4px 10px;border:1px solid rgba(141,124,255,.3);border-radius:999px;background:rgba(141,124,255,.08);font-family:var(--font-mono);font-size:.61rem;letter-spacing:.14em;text-transform:uppercase;color:#B8ADFF}
+.sol-id{font-family:var(--font-mono);font-size:.68rem;color:var(--faint)}
+.solution-card h3{margin:2px 0 0;font-size:1rem;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+.solution-card p{margin:0;font-size:.86rem;line-height:1.6;color:var(--muted)}
+.sol-detail{display:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);font-size:.82rem;line-height:1.6;color:var(--faint)}
+.solution-card.is-open .sol-detail{display:block;animation:fadeIn .3s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sol-impact{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px dashed rgba(255,255,255,.08);font-size:.76rem;color:var(--cyan)}
+.sol-impact::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--ok);box-shadow:0 0 9px var(--ok)}
+.sol-more{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:2px;padding:0;font-size:.76rem;color:var(--faint);transition:color .25s}
+.sol-more:hover{color:var(--cyan)}
+.sol-more svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .3s}
+.solution-card.is-open .sol-more svg{transform:rotate(180deg)}
+.catalog-empty{grid-column:1/-1;padding:44px 20px;text-align:center;border:1px dashed var(--line-strong);border-radius:12px;color:var(--faint);font-size:.9rem}
+.catalog-empty strong{display:block;margin-bottom:6px;color:var(--ink);font-size:1rem}
+
+/* ---------- Simulador ---------- */
+.sim-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:start}
+.sim-controls,.sim-outcome{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px)}
+.sim-controls{display:grid;gap:24px;background:linear-gradient(170deg,rgba(14,23,40,.85),rgba(8,13,22,.7))}
+.sim-outcome{position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(77,226,255,.07),rgba(141,124,255,.05) 55%,rgba(8,13,22,.9))}
+.sim-outcome::after{content:"";position:absolute;top:-45%;right:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(77,226,255,.14),transparent 68%);pointer-events:none}
+.control{display:grid;gap:10px;min-width:0;border:0;margin:0;padding:0}
+.control label,.control legend{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0;padding:0;font-size:.85rem;color:var(--muted)}
+.control output{font-family:var(--font-mono);font-size:.85rem;font-weight:600;color:var(--cyan);letter-spacing:.01em;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;margin:6px 0 2px;border-radius:999px;background:linear-gradient(90deg,var(--cyan) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--cyan);background:#061019;box-shadow:0 0 14px rgba(77,226,255,.55);transition:transform .2s}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:2px solid var(--cyan);background:#061019;box-shadow:0 0 14px rgba(77,226,255,.55)}
+input[type=range]:focus-visible{outline-offset:6px}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.chip--sm{padding:6px 13px;font-size:.73rem}
+.big-metric strong{display:block;margin:0;font-family:var(--font-display);font-size:clamp(2.5rem,5vw,3.7rem);font-weight:600;line-height:1;letter-spacing:-.035em;background:linear-gradient(100deg,#fff,var(--cyan) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big-metric>span{display:block;margin-top:10px;font-size:.78rem;letter-spacing:.02em;color:var(--muted)}
+.big-metric>span b{color:var(--ink);font-family:var(--font-mono);font-weight:600}
+.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 18px}
+.metric-row>div{min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:rgba(6,9,15,.4)}
+.metric-row dt{margin:0 0 6px;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.metric-row dd{margin:0;font-family:var(--font-mono);font-size:1.02rem;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.metric-row dd small{display:block;margin-top:4px;font-family:var(--font);font-size:.63rem;font-weight:400;letter-spacing:0;color:var(--faint)}
+.auto-meter{margin:2px 0 14px}
+.auto-meter span{display:flex;justify-content:space-between;margin-bottom:7px;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.auto-meter b{color:var(--cyan);font-family:var(--font-mono);font-weight:600}
+.auto-meter i{display:block;height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.auto-meter i::after{content:"";display:block;width:92%;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 12px rgba(77,226,255,.6);animation:meterIn 1.1s var(--ease) both}
+@keyframes meterIn{from{width:0}}
+.sim-breakdown{display:grid;gap:9px;font-size:.79rem;color:var(--muted)}
+.sim-breakdown li{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px dashed rgba(255,255,255,.07)}
+.sim-breakdown b{font-family:var(--font-mono);font-weight:600;color:var(--ink);white-space:nowrap}
+/* ---------- FAQ ---------- */
+.faq-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start}
+.faq-wrap .section-head{position:sticky;top:104px;margin-bottom:0}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 2px;font-size:.98rem;font-weight:500;line-height:1.45;cursor:pointer;list-style:none;transition:color .25s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--cyan)}
+.faq-item summary .plus{position:relative;flex:none;width:22px;height:22px;border:1px solid var(--line-strong);border-radius:50%;transition:border-color .3s,background .3s,transform .35s var(--ease)}
+.faq-item summary .plus::before,.faq-item summary .plus::after{content:"";position:absolute;top:50%;left:50%;width:9px;height:1.4px;background:var(--muted);translate:-50% -50%;transition:transform .3s,background .3s}
+.faq-item summary .plus::after{transform:rotate(90deg)}
+.faq-item[open] summary{color:var(--cyan)}
+.faq-item[open] summary .plus{border-color:rgba(77,226,255,.5);background:rgba(77,226,255,.08);transform:rotate(180deg)}
+.faq-item[open] summary .plus::before{background:var(--cyan)}
+.faq-item[open] summary .plus::after{transform:rotate(0);background:var(--cyan)}
+.faq-answer{padding:0 40px 22px 2px;font-size:.89rem;line-height:1.72;color:var(--muted);animation:faqIn .4s var(--ease)}
+.faq-answer p{margin:0}
+.faq-answer p+p{margin-top:10px}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- Contacto ---------- */
+.contact-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:start}
+.demo-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(170deg,rgba(14,23,40,.8),rgba(8,13,22,.72))}
+.demo-form .notice{grid-column:1/-1;margin:0 0 4px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field--full{grid-column:1/-1}
+.field label{font-size:.82rem;font-weight:500;color:var(--muted)}
+.field input,.field textarea,.field select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(6,9,15,.6);font-size:.9rem;transition:border-color .25s,box-shadow .25s,background .25s}
+.field textarea{resize:vertical;min-height:104px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:rgba(77,226,255,.55);background:rgba(77,226,255,.03);box-shadow:0 0 0 3px rgba(77,226,255,.09)}
+.field select option{background:#0B1220;color:var(--ink)}
+.field.has-error input,.field.has-error textarea{border-color:rgba(255,107,138,.7)}
+.field-error{min-height:0;margin:0;font-size:.72rem;line-height:1.4;color:var(--warn)}
+.field-help{margin:0;font-size:.7rem;line-height:1.45;color:var(--faint)}
+.check-field{flex-direction:row;align-items:flex-start;gap:10px;padding:0;border:0;margin:0}
+.check-field input{flex:none;width:16px;height:16px;margin-top:3px;accent-color:var(--cyan);cursor:pointer}
+.check-field p{margin:0;font-size:.76rem;line-height:1.55;color:var(--faint)}
+.check-field.has-error p{color:var(--warn)}
+.form-status{grid-column:1/-1;min-height:0;margin:0;font-size:.82rem;line-height:1.55;color:var(--faint)}
+.form-status.is-ok{padding:12px 14px;border:1px solid rgba(61,240,164,.32);border-radius:10px;background:rgba(61,240,164,.07);color:#A9FFD8}
+.form-status.is-error{color:var(--warn)}
+.contact-note{padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(165deg,rgba(141,124,255,.07),rgba(8,13,22,.7) 65%)}
+.contact-note h3{margin:16px 0 10px;font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+.contact-note p{margin:0 0 14px;font-size:.87rem;line-height:1.65;color:var(--muted)}
+.facts{display:grid;gap:10px;margin:0 0 16px;padding:16px 0;border-block:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;font-size:.78rem}
+.facts dt{color:var(--faint)}
+.facts dd{margin:0;text-align:right;color:var(--ink)}
+.ico--lg{width:30px;height:30px;color:var(--violet);filter:drop-shadow(0 0 12px rgba(141,124,255,.5))}
+
+/* ---------- Footer ---------- */
+.site-footer{position:relative;border-top:1px solid var(--line);padding-block:44px 34px;background:rgba(4,7,12,.6)}
+.footer-inner{display:grid;grid-template-columns:auto 1fr auto;gap:24px 36px;align-items:center}
+.footer-disclaimer{max-width:46ch;margin:0;font-size:.76rem;line-height:1.6;color:var(--faint)}
+.footer-disclaimer strong{color:var(--muted)}
+.brand--footer{font-size:.82rem}
+.brand--footer .mark{width:24px;height:24px;color:var(--violet)}
+.nav-list--footer{gap:2px;flex-wrap:wrap}
+.nav-list--footer a{padding:6px 10px;font-size:.78rem}
+.footer-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin:0;padding-top:22px;border-top:1px solid rgba(255,255,255,.05);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.04em;color:rgba(234,238,250,.32)}
+
+/* ---------- Reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.is-in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .service-grid,.solution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faq-wrap{grid-template-columns:1fr;gap:28px}
+  .faq-wrap .section-head{position:static}
+  .faq-wrap .section-title{max-width:26ch}
+}
+@media (max-width:960px){
+  .site-nav{display:none}
+  .menu-toggle{display:flex}
+  .mobile-nav.is-open{display:block;animation:mnavIn .3s var(--ease)}
+  @keyframes mnavIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .sim-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr auto}
+  .footer-disclaimer{grid-column:1/-1;order:3;max-width:60ch}
+  .site-footer .site-nav{grid-column:2;grid-row:1}
+  .nav-list--footer{justify-content:flex-end}
+  .footer-meta{order:4}
+}
+@media (max-width:720px){
+  .header-inner{height:66px}
+  .service-grid,.solution-grid{grid-template-columns:1fr}
+  .section-title{max-width:none}
+  .catalog-count{margin-left:0;width:100%}
+  .hero-facts{grid-template-columns:1fr 1fr;gap:18px 20px}
+  .hero-facts div:last-child{grid-column:1/-1}
+  .hero-scroll{display:none}
+  .metric-row{grid-template-columns:1fr 1fr}
+  .demo-form{grid-template-columns:1fr;gap:14px}
+  .footer-inner{grid-template-columns:1fr}
+  .site-footer .site-nav{grid-column:1;grid-row:auto}
+  .nav-list--footer{justify-content:flex-start}
+  .faq-answer{padding-right:20px}
+  .big-metric strong{font-size:clamp(2.2rem,9vw,3rem)}
+}
+@media (max-width:430px){
+  .btn{width:100%}
+  .hero-actions .btn{width:auto;flex:1 1 100%}
+  .metric-row{grid-template-columns:1fr}
+  .catalog-toolbar{gap:10px}
+  .search-field{max-width:none}
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+  .hero-title .line>span{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+<header class="site-header" id="cabecera">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="NEXORA — inicio">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M32 8 L52 20 V44 L32 56 L12 44 V20 Z"/>
+          <path d="M32 32 L32 8"/><path d="M32 32 L52 20"/><path d="M32 32 L52 44"/>
+        </g>
+        <circle cx="32" cy="32" r="4.6" fill="#fff"/>
+        <circle cx="32" cy="8" r="3" fill="currentColor"/>
+        <circle cx="52" cy="20" r="3" fill="currentColor"/>
+        <circle cx="12" cy="44" r="3" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">NEXORA</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li><a href="#servicios"><span class="nav-index">01</span>Servicios</a></li>
+        <li><a href="#soluciones"><span class="nav-index">02</span>Soluciones</a></li>
+        <li><a href="#simulador"><span class="nav-index">03</span>Simulador</a></li>
+        <li><a href="#faq"><span class="nav-index">04</span>Preguntas</a></li>
+        <li><a href="#contacto" class="btn btn--ghost nav-cta">Contactar</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú de navegación">
+      <span class="menu-bars"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil">
+    <ul class="mnav-list">
+      <li><a href="#servicios"><span class="nav-index">01</span>Servicios</a></li>
+      <li><a href="#soluciones"><span class="nav-index">02</span>Catálogo de soluciones</a></li>
+      <li><a href="#simulador"><span class="nav-index">03</span>Simulador de presupuesto</a></li>
+      <li><a href="#faq"><span class="nav-index">04</span>Preguntas frecuentes</a></li>
+      <li><a href="#contacto"><span class="nav-index">05</span>Contacto demostrativo</a></li>
+    </ul>
+    <p class="mnav-note">Sitio de demostración ficticio · NEXORA no existe en la vida real.</p>
+  </nav>
+  <div class="scroll-progress" role="presentation"><i id="scroll-progress"></i></div>
+</header>
+<main id="contenido-principal">
+<section class="hero" id="inicio" aria-labelledby="titulo-hero">
+  <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow reveal"><span class="dot"></span>Sitio de demostración ficticio</p>
+    <h1 class="hero-title" id="titulo-hero">
+      <span class="line"><span>Tu IA,</span></span>
+      <span class="line"><span><em>donde vive</em> tu empresa.</span></span>
+    </h1>
+    <p class="hero-sub reveal">Agentes locales, automatización de procesos y analítica en tiempo real para equipos que no quieren depender de servidores remotos. NEXORA es una marca inventada: este sitio es una demostración técnica construida para verse y probarse, no para contratar nada.</p>
+    <div class="hero-actions reveal">
+      <a href="#soluciones" class="btn btn--primary">Explorar soluciones</a>
+      <a href="#simulador" class="btn btn--ghost">Simular un proyecto</a>
+    </div>
+    <dl class="hero-facts reveal">
+      <div><dt>Inferencia p50</dt><dd><span data-count="12">0</span> ms</dd></div>
+      <div><dt>Datos fuera del perímetro</dt><dd><span data-count="0">0</span> registros</dd></div>
+      <div><dt>Flujos en producción</dt><dd>±<span data-count="48">0</span> activos</dd></div>
+    </dl>
+  </div>
+  <p class="hero-scroll reveal" aria-hidden="true"><span>Desplazate para explorar</span></p>
+</section>
+
+<section class="section section--services" id="servicios" aria-labelledby="titulo-servicios">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Qué hacemos</p>
+      <h2 id="titulo-servicios" class="section-title">Seis capacidades, una misma idea: <em>el modelo se queda dentro del edificio.</em></h2>
+    </header>
+    <ul class="service-grid">
+      <li class="service-card reveal">
+        <span class="service-num" aria-hidden="true">01</span>
+        <svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M4 9h24v6H8l-4 5v6h24"/></svg>
+        <h3>Consultoría de IA aplicada</h3>
+        <p>Diagnóstico operativo, arquitectura local y hoja de ruta priorizada para equipos que todavía no saben por dónde empezar.</p>
+        <span class="service-link">Ver solución <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+      </li>
+      <li class="service-card reveal">
+        <span class="service-num" aria-hidden="true">02</span>
+        <svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M16 4l9.5 5v7C25.5 23 21 27.5 16 28c-5-.5-9.5-5-9.5-12V9z"/><circle cx="16" cy="15" r="4"/></svg>
+        <h3>Copilotos y agentes internos</h3>
+        <p>Agentes con memoria de dominio que asisten a soporte, ventas e ingeniería desde los propios sistemas de la empresa.</p>
+        <span class="service-link">Ver solución <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+      </li>
+      <li class="service-card reveal">
+        <span class="service-num" aria-hidden="true">03</span>
+        <svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M6 18h9V7H4v15h17"/><circle cx="19" cy="14.5" r="3"/></svg>
+        <h3>Automatización de flujos</h3>
+        <p>RPA con comprensión documental: entrada, validación, aprobación y trazabilidad en procesos repetitivos.</p>
+        <span class="service-link">Ver solución <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+      </li>
+      <li class="service-card reveal">
+        <span class="service-num" aria-hidden="true">04</span>
+        <svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M5 27V6"/><path d="M12 27V11"/><path d="M19 27v-9"/><path d="M26 27V8"/></svg>
+        <h3>Analítica en tiempo real</h3>
+        <p>Paneles que leen tus bases locales sin exportar nada a la nube, con alertas y comparativas históricas.</p>
+        <span class="service-link">Ver solución <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+      </li>
+      <li class="service-card reveal">
+        <span class="service-num" aria-hidden="true">05</span>
+        <svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M16 4l9.5 5v7C25.5 23 21 27.5 16 28c-5-.5-9.5-5-9.5-12V9z"/><path d="M11.5 15h5"/></svg>
+        <h3>Soberanía y gobernanza</h3>
+        <p>Cifrado local, registro de decisiones, control de acceso por rol y trazabilidad del dato para auditorías.</p>
+        <span class="service-link">Ver solución <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+      </li>
+      <li class="service-card reveal">
+        <span class="service-num" aria-hidden="true">06</span>
+        <svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M12.5 4H8a4 4 0 0 0-4 4v16a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4v-4"/><circle cx="17" cy="13.5" r="2.2"/></svg>
+        <h3>Integración con tu stack</h3>
+        <p>ERP, CRM, DWH e infraestructura heredada: conectores documentados y despliegue sin reemplazar lo existente.</p>
+        <span class="service-link">Ver solución <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+      </li>
+    </ul>
+    <aside class="service-note reveal">
+      <p><strong>Cómo trabajamos:</strong> diagnóstico de dos semanas, prototipo ejecutable en tu propia infraestructura y despliegue progresivo por equipo. Sin migración obligatoria y sin dependencia de la nube.</p>
+    </aside>
+  </div>
+</section>
+<section class="section section--solutions" id="soluciones" aria-labelledby="titulo-soluciones">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Catálogo interactivo</p>
+      <h2 id="titulo-soluciones" class="section-title">Doce soluciones para <em>filtrar, leer y comparar.</em></h2>
+    </header>
+    <div class="catalog-toolbar reveal">
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+        <label class="sr-only" for="catalogo-buscar">Buscar en el catálogo</label>
+        <input type="search" id="catalogo-buscar" placeholder="Buscar por nombre o función…" autocomplete="off">
+      </div>
+      <fieldset class="chips" aria-describedby="catalogo-count">
+        <legend class="sr-only">Filtrar por categoría</legend>
+        <button type="button" class="chip is-active" data-filter="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="chip" data-filter="agentes" aria-pressed="false">Agentes</button>
+        <button type="button" class="chip" data-filter="automatizacion" aria-pressed="false">Automatización</button>
+        <button type="button" class="chip" data-filter="analitica" aria-pressed="false">Analítica</button>
+        <button type="button" class="chip" data-filter="seguridad" aria-pressed="false">Seguridad</button>
+        <button type="button" class="chip" data-filter="integraciones" aria-pressed="false">Integraciones</button>
+      </fieldset>
+      <p class="catalog-count" id="catalogo-count" role="status" aria-live="polite">12 de 12 soluciones</p>
+    </div>
+    <ul class="solution-grid" id="solucion-grid"></ul>
+    <noscript>
+      <p class="notice">Este catálogo se genera con JavaScript. Sin activarlo, estas son las doce soluciones: copiloto de soporte, agente comercial, asistente de ingeniería, automatización de facturación, onboarding documental, triaje de incidencias, cuadro de mando operativo, alertas predictivas, auditoría y trazabilidad, despliegue air-gapped, conectores ERP/CRM y migración asistida.</p>
+    </noscript>
+  </div>
+</section>
+
+<section class="section section--simulator" id="simulador" aria-labelledby="titulo-simulador">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Simulador de presupuesto</p>
+      <h2 id="titulo-simulador" class="section-title">Estimá el valor de <em>cero horas manuales.</em></h2>
+    </header>
+    <div class="sim-grid">
+      <form class="sim-controls reveal" id="sim-form" novalidate>
+        <div class="control">
+          <label for="equipos">Equipos conectados <output for="equipos" id="v-equipos">40</output></label>
+          <input type="range" id="equipos" min="5" max="400" step="5" value="40">
+        </div>
+        <div class="control">
+          <label for="usuarios">Personas por equipo <output for="usuarios" id="v-usuarios">8</output></label>
+          <input type="range" id="usuarios" min="1" max="40" step="1" value="8">
+        </div>
+        <div class="control">
+          <label for="tareas">Tarea manual por persona y día <output for="tareas" id="v-tareas">1,5 h</output></label>
+          <input type="range" id="tareas" min="0.5" max="6" step="0.5" value="1.5">
+        </div>
+        <div class="control">
+          <label for="coste">Coste operativo por hora <output for="coste" id="v-coste">€ 45</output></label>
+          <input type="range" id="coste" min="10" max="120" step="5" value="45">
+          <div class="preset-row" role="group" aria-label="Costes de referencia rápidos">
+            <button type="button" class="chip chip--sm" data-rate="20" aria-pressed="false">€ 20</button>
+            <button type="button" class="chip chip--sm is-active" data-rate="45" aria-pressed="true">€ 45</button>
+            <button type="button" class="chip chip--sm" data-rate="90" aria-pressed="false">€ 90</button>
+          </div>
+        </div>
+        <p class="notice notice--small" style="margin:0">Modelo ilustrativo: asume un 92 % de horas automatizables y 30 días laborables al mes. No es una oferta comercial.</p>
+      </form>
+      <aside class="sim-outcome reveal" aria-live="polite" aria-label="Resultado de la simulación">
+        <p class="eyebrow"><span class="dot"></span>Resultado simulado</p>
+        <div class="big-metric">
+          <strong id="out-hours">0 h</strong>
+          <span>ahorradas al mes · equivalente a <b id="out-fte">0</b> jornadas completas</span>
+        </div>
+        <div class="metric-row">
+          <div><dt>Ahorro mensual</dt><dd id="out-monthly">€ 0</dd></div>
+          <div><dt>Ahorro anual</dt><dd id="out-yearly">€ 0<small>12 meses</small></dd></div>
+          <div><dt>Inversión estimada</dt><dd id="out-invest">€ 0<small>implantación única</small></dd></div>
+          <div><dt>Retorno estimado</dt><dd id="out-payback">0 meses</dd></div>
+        </div>
+        <div class="auto-meter">
+          <span>Horas automatizables <b>92 %</b></span>
+          <i></i>
+        </div>
+        <ul class="sim-breakdown" id="sim-breakdown"></ul>
+        <p class="notice notice--small" style="margin-top:14px">Estimación orientativa. No incluye licencias, hardware ni horas del equipo interno; ajustá los valores para ver otro escenario.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="section section--faq" id="faq" aria-labelledby="titulo-faq">
+  <div class="wrap faq-wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Preguntas frecuentes</p>
+      <h2 id="titulo-faq" class="section-title">Lo que se pregunta <em>antes de empezar.</em></h2>
+      <p class="notice notice--small">Las respuestas describen una empresa ficticia; sirven para mostrar cómo se comunicaría un servicio real.</p>
+    </header>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary><span>¿Qué significa exactamente “IA local”?</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Que el modelo se ejecuta en servidores que vosotros controláis —en vuestra sala o en vuestro cloud privado— y no en una API de terceros. Las consultas, los documentos y las respuestas no salen del perímetro que defináis.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>¿Hay que cambiar la infraestructura existente?</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>No. Trabajamos sobre lo que ya tenéis: ERP, CRM, bases de datos y almacenamiento. Añadimos una capa de orquestación y los conectores necesarios; la migración es opcional y, si existe, se hace por fases con reversión.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>¿Qué pasa con nuestros datos?</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Se quedan donde están. El cifrado es local, los accesos se gestionan por rol y cada decisión del agente queda registrada para auditoría. Podemos desplegar en red cerrada (air-gapped) si el cumplimiento lo exige.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>¿Cuánto tarda un primer prototipo?</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Dos semanas de diagnóstico y entre cuatro y seis semanas para un prototipo ejecutable en vuestra infraestructura, con un caso de uso acotado y métricas de aceptación definidas antes de empezar.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>¿Cómo se mide el retorno?</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Con la línea base del proceso: horas dedicadas, tiempo de ciclo, tasa de error y coste por operación. El simulador de esta página usa ese mismo modelo, de forma simplificada, para que puedas hacerte una idea.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>¿Usan modelos propietarios o abiertos?</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Ambos, según el caso. Un modelo abierto ajustado con vuestros datos suele ser suficiente y más barato de operar; cuando la precisión lo exige, se combina con modelos comerciales bajo contrato de no retención.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>¿Qué soporte hay después del despliegue?</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Un plan de mantenimiento con monitorización, actualizaciones firmadas, revisión de calidad de respuestas y una persona de referencia. El equipo interno recibe formación para operar el sistema sin dependencia permanente.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>¿NEXORA es una empresa real?</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>No. NEXORA es una marca inventada para esta demostración. No hay sede, equipo ni facturación detrás del sitio; el formulario de contacto tampoco envía datos a ningún servidor.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--contact" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Contacto</p>
+      <h2 id="titulo-contacto" class="section-title">Contanos tu caso <em>sin enviar ningún dato real.</em></h2>
+    </header>
+    <div class="contact-grid">
+      <form class="demo-form reveal" id="contact-form" novalidate>
+        <p class="notice notice--small"><strong>Formulario demostrativo.</strong> No está conectado a ningún servidor ni base de datos. Lo que escribas se queda en tu navegador y desaparece al recargar. Sin cookies y sin peticiones de red.</p>
+        <div class="field" data-field="nombre">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" aria-describedby="error-nombre" required>
+          <p class="field-error" id="error-nombre"></p>
+        </div>
+        <div class="field" data-field="correo">
+          <label for="correo">Correo corporativo</label>
+          <input type="email" id="correo" name="correo" autocomplete="email" placeholder="nombre@empresa.com" aria-describedby="error-correo" required>
+          <p class="field-error" id="error-correo"></p>
+        </div>
+        <div class="field" data-field="empresa">
+          <label for="empresa">Empresa <span style="color:var(--faint)">(opcional)</span></label>
+          <input type="text" id="empresa" name="empresa" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="presupuesto">Presupuesto previsto</label>
+          <select id="presupuesto" name="presupuesto">
+            <option value="">Prefiero comentarlo</option>
+            <option value="15">Menos de 15.000 €</option>
+            <option value="35">15.000 – 35.000 €</option>
+            <option value="70">35.000 – 70.000 €</option>
+            <option value="100">Más de 70.000 €</option>
+          </select>
+        </div>
+        <div class="field field--full" data-field="mensaje">
+          <label for="mensaje">¿Qué querés automatizar?</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Proceso, equipo implicado y volumen aproximado…" aria-describedby="error-mensaje" required></textarea>
+          <p class="field-error" id="error-mensaje"></p>
+        </div>
+        <div class="field field--full check-field" data-field="acepta">
+          <input type="checkbox" id="acepta-demo" name="acepta-demo" required>
+          <label for="acepta-demo">Entiendo que este formulario es una demostración y que no envía datos a ninguna empresa.</label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Probar el envío demostrativo</button>
+        <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="contact-note reveal" aria-label="Notas sobre NEXORA">
+        <svg viewBox="0 0 32 32" class="ico ico--lg" aria-hidden="true"><path d="M16 4l9.5 5v7C25.5 23 21 27.5 16 28c-5-.5-9.5-5-9.5-12V9z"/><circle cx="16" cy="15.5" r="3"/></svg>
+        <h3>Sobre esta demostración</h3>
+        <p>NEXORA es una marca ficticia creada para mostrar una interfaz técnica completa: catálogo filtrable, simulador de presupuesto y formulario validado en el navegador.</p>
+        <dl class="facts">
+          <div><dt>Modelo</dt><dd>Local · on-premise · edge</dd></div>
+          <div><dt>Servidores del sitio</dt><dd>0 · todo en tu navegador</dd></div>
+          <div><dt>Datos recogidos</dt><dd>0</dd></div>
+          <div><dt>Dependencias</dt><dd>Ninguna</dd></div>
+        </dl>
+        <p class="notice notice--small" style="margin:0">En un proyecto real, el formulario se conectaría a una API con TLS, validación en servidor y registro de auditoría. Acá no hay backend a propósito.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand brand--footer" href="#inicio" aria-label="NEXORA — volver al inicio">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M32 8 L52 20 V44 L32 56 L12 44 V20 Z"/><path d="M32 32 L32 8"/><path d="M32 32 L52 20"/><path d="M32 32 L52 44"/></g>
+        <circle cx="32" cy="32" r="4.6" fill="#fff"/>
+      </svg>
+      <span class="brand-word">NEXORA</span>
+    </a>
+    <p class="footer-disclaimer"><strong>Ficción y demostración.</strong> Este sitio representa una marca inventada con fines de muestra técnica. No recoge, almacena ni transmite datos personales.</p>
+    <nav class="site-nav" aria-label="Navegación del pie">
+      <ul class="nav-list nav-list--footer">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#soluciones">Soluciones</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <p class="footer-meta"><span>© <span id="year">2026</span> NEXORA — marca ficticia</span><span>HTML, CSS y JS en un solo archivo · sin dependencias</span></p>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  root.classList.remove("no-js");
+  root.classList.add("js");
+
+  /* ---------- Catálogo: datos ---------- */
+  var SOLUTIONS = [
+    {
+      t: "Copiloto de soporte técnico",
+      c: "agentes", l: "Agentes", x: "Respuestas fundamentadas en vuestra base de conocimiento local, con la fuente citada en cada respuesta y escalado a una persona cuando la confianza baja del umbral.",
+      d: "Responde en segundos desde la documentación interna y el histórico de tickets, sin sacar nada del perímetro.",
+      i: "−68 % en tiempo de primera respuesta"
+    },
+    {
+      t: "Agente comercial de prepropuestas",
+      c: "agentes", l: "Agentes", x: "Lee la ficha del CRM, el histórico de proyectos parecidos y la tarifa vigente; devuelve un borrador editable con alcance, supuestos y riesgos.",
+      d: "Redacta borradores de propuesta desde el CRM y el histórico de proyectos del equipo.",
+      i: "+31 % de propuestas enviadas"
+    },
+    {
+      t: "Asistente de ingeniería y código",
+      c: "agentes", l: "Agentes", x: "Indexa repositorios y documentación técnica para explicar módulos, proponer pruebas y dejar registro de las decisiones de arquitectura.",
+      d: "Explica repositorios, genera pruebas y documenta decisiones sin sacar código del perímetro.",
+      i: "−41 % en tiempo de onboarding"
+    },
+    {
+      t: "Automatización de facturación",
+      c: "automatizacion", l: "Automatización", x: "Extrae datos de facturas y albaranes en varios formatos, los valida contra el ERP y deriva a revisión humana solo las excepciones.",
+      d: "Extrae, valida y concilia documentos contra el ERP; escala únicamente las excepciones.",
+      i: "94 % de documentos sin intervención"
+    },
+    {
+      t: "Onboarding documental",
+      c: "automatizacion", l: "Automatización", x: "Clasifica expedientes, extrae campos clave y los archiva con reglas auditables. Cada paso queda registrado con fecha, regla aplicada y responsable.",
+      d: "Clasifica, extrae y archiva expedientes con reglas auditables de principio a fin.",
+      i: "−73 % de tareas manuales"
+    },
+    {
+      t: "Triaje de incidencias",
+      c: "automatizacion", l: "Automatización", x: "Clasifica tickets entrantes, estima criticidad, busca duplicados y asigna al equipo correcto con una explicación breve de la decisión.",
+      d: "Clasifica tickets, sugiere prioridad y asigna al equipo adecuado en segundos.",
+      i: "−52 % en tiempo de triaje"
+    },
+    {
+      t: "Cuadro de mando operativo",
+      c: "analitica", l: "Analítica", x: "Paneles que consultan vuestras bases locales en tiempo real, con comparativas históricas, exportación controlada y cero copias en la nube.",
+      d: "Paneles en vivo sobre tus bases locales, sin exportaciones ni réplicas externas.",
+      i: "Datos al minuto · 0 salidas"
+    },
+    {
+      t: "Alertas predictivas",
+      c: "analitica", l: "Analítica", x: "Modelos ligeros sobre series operativas que detectan desviaciones antes de que se conviertan en paradas, con umbrales ajustables por planta.",
+      d: "Detecta desviaciones en producción y avisa antes de que escalen a parada.",
+      i: "−37 % de paradas no planificadas"
+    },
+    {
+      t: "Auditoría y trazabilidad",
+      c: "seguridad", l: "Seguridad", x: "Registro inmutable de cada decisión del agente —entrada, contexto, salida y reglas aplicadas— con control de acceso por rol y retención configurable.",
+      d: "Registro inmutable de cada decisión y control de acceso por rol para auditorías.",
+      i: "100 % de decisiones auditables"
+    },
+    {
+      t: "Despliegue air-gapped",
+      c: "seguridad", l: "Seguridad", x: "Instalación en red cerrada con paquetes firmados, verificación de integridad local y actualizaciones por USB o repositorio interno espejado.",
+      d: "Instalación en red cerrada, con actualizaciones firmadas y verificación local.",
+      i: "0 dependencia de la nube"
+    },
+    {
+      t: "Conectores ERP y CRM",
+      c: "integraciones", l: "Integraciones", x: "Conectores documentados para SAP, Dynamics, Odoo y APIs internas, con reintentos, colas y observabilidad desde el primer día.",
+      d: "Integración documentada con SAP, Dynamics, Odoo y las APIs internas de tu empresa.",
+      i: "12 conectores certificados"
+    },
+    {
+      t: "Migración asistida",
+      c: "integraciones", l: "Integraciones", x: "Movemos datos y procesos por fases, con doble escritura, validación por muestreo y plan de reversión acordado antes de tocar producción.",
+      d: "Mueve datos y procesos por fases, con validación y vuelta atrás planificada.",
+      i: "0 paradas de servicio"
+    }
+  ];
+  /* ---------- Catálogo: render y filtros ---------- */
+  var grid = document.getElementById("solucion-grid");
+  var countEl = document.getElementById("catalogo-count");
+  var searchInput = document.getElementById("catalogo-buscar");
+  var filterChips = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var activeCat = "todas";
+  var emptyEl = null;
+
+  function norm(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  if (grid) {
+    grid.innerHTML = SOLUTIONS.map(function (s, n) {
+      var id = "S" + String(n + 1).padStart(2, "0");
+      return '<li class="solution-card reveal" data-cat="' + s.c + '" data-search="' + norm(s.t + " " + s.d + " " + s.x + " " + s.l) + '" style="--d:' + (n % 3) * 55 + 'ms">' +
+        '<div class="sol-top"><span class="sol-cat">' + s.l + '</span><span class="sol-id">' + id + '</span></div>' +
+        '<h3>' + s.t + '</h3>' +
+        '<p>' + s.d + '</p>' +
+        '<p class="sol-detail">' + s.x + '</p>' +
+        '<button class="sol-more" type="button" aria-expanded="false"><span>Detalle</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>' +
+        '<p class="sol-impact">' + s.i + '</p>' +
+        '</li>';
+    }).join("");
+  }
+
+  function applyFilters() {
+    if (!grid) return;
+    var q = norm(searchInput ? searchInput.value.trim() : "");
+    var visible = 0;
+    Array.prototype.forEach.call(grid.children, function (card) {
+      if (!card.classList || !card.classList.contains("solution-card")) return;
+      var matchCat = activeCat === "todas" || card.getAttribute("data-cat") === activeCat;
+      var matchText = !q || (card.getAttribute("data-search") || "").indexOf(q) !== -1;
+      var show = matchCat && matchText;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (countEl) countEl.textContent = visible + " de " + SOLUTIONS.length + " soluciones";
+    if (!visible && !emptyEl) {
+      emptyEl = document.createElement("li");
+      emptyEl.className = "catalog-empty";
+      emptyEl.innerHTML = "<strong>Sin resultados</strong>Probá otra búsqueda o quitá el filtro de categoría.";
+      grid.appendChild(emptyEl);
+    } else if (visible && emptyEl) {
+      emptyEl.remove();
+      emptyEl = null;
+    }
+  }
+
+  filterChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      activeCat = chip.getAttribute("data-filter");
+      filterChips.forEach(function (other) {
+        var on = other === chip;
+        other.classList.toggle("is-active", on);
+        other.setAttribute("aria-pressed", String(on));
+      });
+      applyFilters();
+    });
+  });
+
+  if (searchInput) searchInput.addEventListener("input", applyFilters);
+
+  if (grid) {
+    grid.addEventListener("click", function (e) {
+      var btn = e.target.closest(".sol-more");
+      if (!btn) return;
+      var card = btn.closest(".solution-card");
+      var open = card.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      var label = btn.querySelector("span");
+      if (label) label.textContent = open ? "Cerrar" : "Detalle";
+    });
+  }
+
+  applyFilters();
+  /* ---------- Simulador ---------- */
+  var nf = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
+  var simForm = document.getElementById("sim-form");
+
+  function money(n) { return "€ " + nf.format(Math.round(n)); }
+  function decimals(n) { return String(n).replace(".", ","); }
+
+  if (simForm) {
+    var sEls = {
+      equipos: document.getElementById("equipos"),
+      usuarios: document.getElementById("usuarios"),
+      tareas: document.getElementById("tareas"),
+      coste: document.getElementById("coste"),
+      vEquipos: document.getElementById("v-equipos"),
+      vUsuarios: document.getElementById("v-usuarios"),
+      vTareas: document.getElementById("v-tareas"),
+      vCoste: document.getElementById("v-coste"),
+      outHours: document.getElementById("out-hours"),
+      outFte: document.getElementById("out-fte"),
+      outMonthly: document.getElementById("out-monthly"),
+      outYearly: document.getElementById("out-yearly"),
+      outInvest: document.getElementById("out-invest"),
+      outPayback: document.getElementById("out-payback"),
+      breakdown: document.getElementById("sim-breakdown")
+    };
+    var rateChips = Array.prototype.slice.call(simForm.querySelectorAll("[data-rate]"));
+
+    function paintRange(input) {
+      var min = parseFloat(input.min), max = parseFloat(input.max);
+      var p = ((parseFloat(input.value) - min) / (max - min)) * 100;
+      input.style.setProperty("--p", p + "%");
+    }
+
+    function computeSim() {
+      var eq = +sEls.equipos.value;
+      var us = +sEls.usuarios.value;
+      var hours = +sEls.tareas.value;
+      var rate = +sEls.coste.value;
+
+      var manual = eq * us * hours * 30;
+      var saved = manual * 0.92;
+      var monthly = saved * rate;
+      var yearly = monthly * 12;
+      var invest = 25000 + eq * 2500 + eq * us * 1800;
+      var payback = monthly > 0 ? invest / monthly : 0;
+      var fte = saved / 167;
+
+      sEls.vEquipos.textContent = nf.format(eq);
+      sEls.vUsuarios.textContent = nf.format(us);
+      sEls.vTareas.textContent = decimals(hours) + " h";
+      sEls.vCoste.textContent = money(rate);
+
+      sEls.outHours.textContent = nf.format(saved) + " h";
+      sEls.outFte.textContent = decimals(fte.toFixed(1));
+      sEls.outMonthly.textContent = money(monthly);
+      sEls.outYearly.innerHTML = money(yearly) + "<small>12 meses</small>";
+      sEls.outInvest.innerHTML = money(invest) + "<small>implantación única</small>";
+      var paybackText = payback < 1 ? "< 1 mes" : (payback > 48 ? "48+ meses" : decimals(payback.toFixed(1)) + " meses");
+      sEls.outPayback.innerHTML = paybackText + "<small>sobre el ahorro mensual</small>";
+
+      sEls.breakdown.innerHTML = [
+        ["Horas manuales al mes", nf.format(manual) + " h"],
+        ["Horas automatizadas", nf.format(saved) + " h"],
+        ["Coste manual mensual", money(manual * rate)],
+        ["Coste manual anual", money(manual * rate * 12)]
+      ].map(function (row) {
+        return "<li><span>" + row[0] + "</span><b>" + row[1] + "</b></li>";
+      }).join("");
+
+      [sEls.equipos, sEls.usuarios, sEls.tareas, sEls.coste].forEach(paintRange);
+    }
+
+    [sEls.equipos, sEls.usuarios, sEls.tareas, sEls.coste].forEach(function (input) {
+      input.addEventListener("input", computeSim);
+    });
+
+    rateChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        sEls.coste.value = chip.getAttribute("data-rate");
+        rateChips.forEach(function (other) {
+          var on = other === chip;
+          other.classList.toggle("is-active", on);
+          other.setAttribute("aria-pressed", String(on));
+        });
+        computeSim();
+      });
+    });
+
+    computeSim();
+  }
+  /* ---------- Interfaz general ---------- */
+  var header = document.getElementById("cabecera");
+  var progressBar = document.getElementById("scroll-progress");
+  var menuBtn = document.getElementById("menu-toggle");
+  var mobileNav = document.getElementById("mobile-nav");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (header) header.classList.toggle("is-scrolled", y > 12);
+    if (progressBar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  function closeMenu() {
+    if (!menuBtn || !mobileNav) return;
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Abrir menú de navegación");
+    mobileNav.classList.remove("is-open");
+  }
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener("click", function () {
+      var open = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", String(!open));
+      menuBtn.setAttribute("aria-label", open ? "Abrir menú de navegación" : "Cerrar menú de navegación");
+      mobileNav.classList.toggle("is-open", !open);
+    });
+    mobileNav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 960) closeMenu();
+    });
+  }
+
+  /* ---------- Aparición al desplazar ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach(function (el) { revealIO.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- Contadores del hero ---------- */
+  var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
+  var countersDone = false;
+
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute("data-count")) || 0;
+    if (target === 0 || reduceMotion) { el.textContent = target === 0 ? "0" : nf.format(target); return; }
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / 1200);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = nf.format(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function runCounters() {
+    if (countersDone) return;
+    countersDone = true;
+    counters.forEach(animateCount);
+  }
+
+  var heroEl = document.getElementById("inicio");
+  if (heroEl && "IntersectionObserver" in window && !reduceMotion) {
+    var heroIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { runCounters(); heroIO.disconnect(); }
+      });
+    }, { threshold: 0.25 });
+    heroIO.observe(heroEl);
+  } else {
+    runCounters();
+  }
+
+  /* ---------- Navegación activa ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-header .nav-list a[href^="#"]'));
+  function setActiveNav(id) {
+    navLinks.forEach(function (link) {
+      link.classList.toggle("is-active", link.getAttribute("href") === "#" + id);
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActiveNav(entry.target.id);
+      });
+    }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+    ["inicio", "servicios", "soluciones", "simulador", "faq", "contacto"].forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) navIO.observe(section);
+    });
+  }
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  /* ---------- Fondo animado del hero ---------- */
+  var canvas = document.getElementById("hero-canvas");
+  if (canvas && canvas.getContext && !reduceMotion) {
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, DPR = 1, nodes = [], heroVisible = true, frameId = 0;
+
+    function buildNodes() {
+      nodes = [];
+      var count = Math.max(26, Math.min(82, Math.round((W * H) / 17000)));
+      for (var i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: (Math.random() - 0.5) * 0.24,
+          r: Math.random() * 1.5 + 0.9,
+          p: Math.random() * Math.PI * 2,
+          violet: Math.random() < 0.24
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      var rect = canvas.getBoundingClientRect();
+      W = Math.max(1, rect.width);
+      H = Math.max(1, rect.height);
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      buildNodes();
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, W, H);
+      var i, j, a, b, dx, dy, dist, limit = 148;
+
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        a.p += 0.006;
+        if (a.x < -24) a.x = W + 24;
+        if (a.x > W + 24) a.x = -24;
+        if (a.y < -24) a.y = H + 24;
+        if (a.y > H + 24) a.y = -24;
+
+        for (j = i + 1; j < nodes.length; j++) {
+          b = nodes[j];
+          dx = a.x - b.x;
+          dy = a.y - b.y;
+          dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < limit) {
+            var alpha = (1 - dist / limit) * 0.42;
+            ctx.strokeStyle = (a.violet || b.violet)
+              ? "rgba(141,124,255," + (alpha * 0.55) + ")"
+              : "rgba(77,226,255," + alpha + ")";
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        var pulse = 1 + Math.sin(a.p) * 0.32;
+        ctx.beginPath();
+        ctx.fillStyle = a.violet ? "rgba(141,124,255,.09)" : "rgba(77,226,255,.09)";
+        ctx.arc(a.x, a.y, (a.r + 7) * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.fillStyle = a.violet ? "rgba(178,166,255,.9)" : "rgba(196,242,255,.85)";
+        ctx.arc(a.x, a.y, a.r * pulse, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function loop() {
+      if (!heroVisible) { frameId = 0; return; }
+      drawFrame();
+      frameId = requestAnimationFrame(loop);
+    }
+
+    function startLoop() {
+      if (!frameId) frameId = requestAnimationFrame(loop);
+    }
+
+    function stopLoop() {
+      if (frameId) { cancelAnimationFrame(frameId); frameId = 0; }
+    }
+
+    resizeCanvas();
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resizeCanvas();
+        if (!frameId) drawFrame();
+      }, 160);
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          heroVisible = entry.isIntersecting;
+          if (heroVisible) startLoop(); else stopLoop();
+        });
+      }, { threshold: 0.02 }).observe(canvas);
+    } else {
+      startLoop();
+    }
+  }
+  /* ---------- Formulario demostrativo ---------- */
+  var contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    var statusEl = document.getElementById("contact-status");
+
+    function fieldWrap(name) {
+      return contactForm.querySelector('[data-field="' + name + '"]');
+    }
+
+    function setError(name, msg) {
+      var wrap = fieldWrap(name);
+      if (!wrap) return;
+      wrap.classList.toggle("has-error", !!msg);
+      var err = wrap.querySelector(".field-error");
+      if (err) err.textContent = msg || "";
+      var input = wrap.querySelector("input, textarea, select");
+      if (input) {
+        if (msg) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      }
+    }
+
+    function clearStatus() {
+      if (statusEl && (statusEl.classList.contains("is-error") || statusEl.classList.contains("is-ok"))) {
+        statusEl.className = "form-status";
+        statusEl.textContent = "";
+      }
+    }
+
+    function validate() {
+      var errors = {};
+      var nombre = contactForm.elements.nombre.value.trim();
+      var correo = contactForm.elements.correo.value.trim();
+      var mensaje = contactForm.elements.mensaje.value.trim();
+
+      if (nombre.length < 2) errors.nombre = "Escribí tu nombre (mínimo 2 caracteres).";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) errors.correo = "Necesitamos un correo con formato válido.";
+      if (mensaje.length < 10) errors.mensaje = "Contanos un poco más: al menos 10 caracteres.";
+      if (!contactForm.elements["acepta-demo"].checked) errors.acepta = "Marcá la casilla para continuar.";
+
+      ["nombre", "correo", "mensaje", "acepta"].forEach(function (name) {
+        setError(name, errors[name] || "");
+      });
+      return errors;
+    }
+
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var errors = validate();
+      var keys = Object.keys(errors);
+
+      if (keys.length) {
+        if (statusEl) {
+          statusEl.className = "form-status is-error";
+          statusEl.textContent = "Revisá " + (keys.length === 1 ? "el campo marcado" : "los campos marcados") + " antes de continuar.";
+        }
+        var firstWrap = fieldWrap(keys[0]);
+        var firstInput = firstWrap && firstWrap.querySelector("input, textarea, select");
+        if (firstInput) firstInput.focus();
+        return;
+      }
+
+      var ref = "NXR-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + new Date().getFullYear();
+      if (statusEl) {
+        statusEl.className = "form-status is-ok";
+        statusEl.textContent = "Listo. Fue una simulación local: no se envió nada a ningún servidor. Referencia " + ref + " (válida solo en esta pestaña).";
+      }
+
+      var btn = contactForm.querySelector('button[type="submit"]');
+      if (btn) {
+        var original = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Demostración registrada";
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.textContent = original;
+        }, 2600);
+      }
+    });
+
+    ["nombre", "correo", "mensaje", "acepta"].forEach(function (name) {
+      var wrap = fieldWrap(name);
+      if (!wrap) return;
+      var input = wrap.querySelector("input, textarea, select");
+      if (!input) return;
+      input.addEventListener(input.type === "checkbox" ? "change" : "input", function () {
+        setError(name, "");
+        clearStatus();
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
+</body>
+</html>
+</style>
+</head>
